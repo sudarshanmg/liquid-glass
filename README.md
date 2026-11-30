@@ -14,6 +14,7 @@
   <img src="https://img.shields.io/badge/Quickshell-QML-ededea?style=flat-square&labelColor=0b0b0e" alt="Quickshell">
   <img src="https://img.shields.io/badge/kitty-slang_shaders-ffb37a?style=flat-square&labelColor=0b0b0e" alt="kitty">
   <img src="https://img.shields.io/badge/license-MIT-7ea2ff?style=flat-square&labelColor=0b0b0e" alt="MIT license">
+  <a href="https://www.buymeacoffee.com/sudarshanmg"><img src="https://img.shields.io/badge/buy_me_a_coffee-support-5F7FFF?style=flat-square&labelColor=0b0b0e&logo=buymeacoffee&logoColor=white" alt="Buy me a coffee"></a>
 </p>
 
 <p align="center">
@@ -165,6 +166,14 @@ kitty/            kitty.conf
 btop/             btop theme (regenerated whenever you switch presets)
 bin/              screen-recording scripts
 ```
+
+## Support
+
+If liquid-glass made your desktop a little nicer, a coffee keeps the next features coming: light mode, a matching Firefox theme, and real refraction through the glass.
+
+<p align="center">
+  <a href="https://www.buymeacoffee.com/sudarshanmg"><img src="https://img.buymeacoffee.com/button-api/?text=Buy%20me%20a%20coffee&emoji=%E2%98%95&slug=sudarshanmg&button_colour=5F7FFF&font_colour=ffffff&font_family=Inter&outline_colour=ffffff&coffee_colour=FFDD00" alt="Buy me a coffee" height="48"></a>
+</p>
 
 ## Credits
 
