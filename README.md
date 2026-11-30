@@ -20,12 +20,6 @@
   <img src="assets/desktop.jpg" alt="The desktop: kitty and btop with the capsule dock" width="100%">
 </p>
 
-<!-- To play the intro inline: edit this file on github.com, drag assets/intro.mp4 onto this line,
-     and keep the user-attachments link GitHub inserts. Then the poster below can go. -->
-<p align="center">
-  <a href="assets/intro.mp4"><img src="assets/intro-poster.jpg" alt="Watch the intro" width="220"></a><br>
-  <sub><a href="assets/intro.mp4">Watch the 36-second intro</a></sub>
-</p>
 
 ---
 
