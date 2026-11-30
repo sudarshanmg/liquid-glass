@@ -18,6 +18,10 @@
 </p>
 
 <p align="center">
+  <a href="https://www.buymeacoffee.com/sudarshanmg"><img src="assets/buy-me-a-coffee.svg" alt="Buy me a coffee" width="320"></a>
+</p>
+
+<p align="center">
   <img src="assets/desktop.jpg" alt="The desktop: kitty and btop with the capsule dock" width="100%">
 </p>
 
@@ -172,7 +176,7 @@ bin/              screen-recording scripts
 If liquid-glass made your desktop a little nicer, a coffee keeps the next features coming: light mode, a matching Firefox theme, and real refraction through the glass.
 
 <p align="center">
-  <a href="https://www.buymeacoffee.com/sudarshanmg"><img src="https://img.buymeacoffee.com/button-api/?text=Buy%20me%20a%20coffee&emoji=%E2%98%95&slug=sudarshanmg&button_colour=5F7FFF&font_colour=ffffff&font_family=Inter&outline_colour=ffffff&coffee_colour=FFDD00" alt="Buy me a coffee" height="48"></a>
+  <a href="https://www.buymeacoffee.com/sudarshanmg"><img src="assets/buy-me-a-coffee.svg" alt="Buy me a coffee" width="320"></a>
 </p>
 
 ## Credits
