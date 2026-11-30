@@ -10,9 +10,14 @@
 </p>
 
 <p align="center">
+  <b>Now with true liquid glass:</b> real refraction and colour dispersion, not just blur.
+</p>
+
+<p align="center">
   <img src="https://img.shields.io/badge/Hyprland-Lua_config-58E1FF?style=flat-square&labelColor=0b0b0e" alt="Hyprland">
   <img src="https://img.shields.io/badge/Quickshell-QML-ededea?style=flat-square&labelColor=0b0b0e" alt="Quickshell">
   <img src="https://img.shields.io/badge/kitty-slang_shaders-ffb37a?style=flat-square&labelColor=0b0b0e" alt="kitty">
+  <img src="https://img.shields.io/badge/liquid_glass-real_refraction-c28bff?style=flat-square&labelColor=0b0b0e" alt="True liquid glass: real refraction">
   <img src="https://img.shields.io/badge/license-MIT-7ea2ff?style=flat-square&labelColor=0b0b0e" alt="MIT license">
   <a href="https://www.buymeacoffee.com/sudarshanmg"><img src="https://img.shields.io/badge/buy_me_a_coffee-support-5F7FFF?style=flat-square&labelColor=0b0b0e&logo=buymeacoffee&logoColor=white" alt="Buy me a coffee"></a>
 </p>
@@ -30,9 +35,20 @@
 
 ## The tour
 
+### True liquid glass
+
+Most "glass" desktops are blur and a tint. Here the glass actually **refracts**: at the rim of every glass surface, whatever is behind it is pulled in from just past the edge, bent and compressed, and split into colour fringes, the way light behaves through the edge of a thick drop of water.
+
+<p align="center"><img src="assets/refraction-closeup.gif" alt="Close-up: btop's text bending into the rim of the launcher as it rises" width="720"></p>
+<p align="center"><sub>2× close-up: btop's <code>gpu-totals</code> line bending into the launcher's rim as it rises.</sub></p>
+
+- **The dock** bends the wallpaper behind it, including a gentle magnification through the middle.
+- **The launcher, the open dock panel, notifications and the volume dial** float over your windows, so they bend a live capture of the screen at their rim. The capture only runs while one of them is on screen, and it only ever samples outside the shape, so the glass never refracts its own reflection.
+- **The lock screen's capsule** bends the blurred wallpaper behind it.
+
 ### The capsule
 
-The bar is a single glass capsule at the bottom of the screen. Hover and it grows to show CPU, memory and network in a marquee; click and it opens into a panel. Width and height ride one spring, so it never stretches in one direction first.
+The bar is a single glass capsule at the bottom of the screen, refracting the wallpaper behind it like a drop of water. Hover and it grows to show CPU, memory and network in a marquee; click and it opens into a clear glass panel whose rim bends the windows behind it. Width and height ride one spring, so it never stretches in one direction first.
 
 <p align="center"><img src="assets/capsule.gif" alt="The capsule peeking on hover and opening on click" width="760"></p>
 
@@ -96,6 +112,7 @@ A bento home with live tiles: theme presets, quick controls, system, notificatio
 | | |
 |---|---|
 | **Compositor** | Hyprland, Lua config, spring animations, blur |
+| **Glass** | GLSL shaders: pointer-following prism edge light, droplet lighting, and real refraction with colour dispersion |
 | **Shell** | [Quickshell](https://quickshell.org) (QML): dock, launcher, notifications, volume dial, Control Center, lock screen |
 | **Terminal** | kitty, translucent and blurred, liquid-cursor shader, Geist Mono |
 | **Prompt** | Starship, two lines, follows the theme |
@@ -153,7 +170,15 @@ The script backs up your existing `quickshell`, `hypr` and `kitty` configs to `~
 
 ## Performance
 
-Measured on Intel Iris Xe: the shell's shaders and reflections cost about 2% GPU. The liquid cursor only renders while the cursor moves. The most expensive part is Hyprland blurring behind the translucent terminal.
+Measured per process on Intel Iris Xe:
+
+| | Shell GPU |
+|---|---|
+| Idle, everything on screen (edge light, dock refraction) | about 0.3–2% |
+| Dock animating | about 1.7% |
+| Launcher or dock panel open (live refraction) | about 5–6%, only while open |
+
+The liquid cursor only renders while the cursor moves. The most expensive part of the desktop is Hyprland blurring behind the translucent terminal.
 
 ## Layout
 
@@ -181,7 +206,7 @@ If liquid-glass made your desktop a little nicer, a coffee keeps the next featur
 
 ## Credits
 
-- Wallpaper: [photo by Veli Batuhan Aytaç](https://unsplash.com/photos/Zn-1Hj5ptz8) on Unsplash (not included)
+- Wallpaper in the screenshots: Spider-Punk artwork from *Spider-Man: Across the Spider-Verse* (© Sony Pictures / Marvel), not included
 - [Quickshell](https://quickshell.org) and [Hyprland](https://hyprland.org)
 - [Geist](https://github.com/vercel/geist-font) (SIL OFL 1.1) and [Lucide](https://lucide.dev) (ISC)
 
