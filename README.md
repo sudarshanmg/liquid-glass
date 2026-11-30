@@ -20,6 +20,8 @@
   <img src="assets/desktop.jpg" alt="The desktop: kitty and btop with the capsule dock" width="100%">
 </p>
 
+<!-- To play the intro inline: edit this file on github.com, drag assets/intro.mp4 onto this line,
+     and keep the user-attachments link GitHub inserts. Then the poster below can go. -->
 <p align="center">
   <a href="assets/intro.mp4"><img src="assets/intro-poster.jpg" alt="Watch the intro" width="220"></a><br>
   <sub><a href="assets/intro.mp4">Watch the 36-second intro</a></sub>
@@ -115,12 +117,12 @@ Presets live in `quickshell/themes/presets/`, and one JSON restyles everything: 
 **Requirements:** `hyprland` `quickshell` `kitty` `starship` `awww` `hypridle` `hyprlock` `grim` `slurp` `wl-clipboard` `wf-recorder` `jq` `brightnessctl` `btop` `python`
 
 ```sh
-git clone https://github.com/sudarshanmg/editorial-mono.git
-cd editorial-mono
+git clone https://github.com/sudarshanmg/liquid-glass.git
+cd liquid-glass
 ./install.sh
 ```
 
-The script backs up your existing `quickshell`, `hypr` and `kitty` configs to `~/.config/editorial-mono-backup-<date>`, copies these in, installs the bundled fonts and the recording scripts, and tells you the few things left to do (monitors, a line for `.bashrc`, a wallpaper).
+The script backs up your existing `quickshell`, `hypr` and `kitty` configs to `~/.config/liquid-glass-backup-<date>`, copies these in, installs the bundled fonts and the recording scripts, and tells you the few things left to do (monitors, a line for `.bashrc`, a wallpaper).
 
 ---
 

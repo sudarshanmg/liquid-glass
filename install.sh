@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Install Editorial Mono: copies the configs into ~/.config (backing up
+# Install liquid-glass (the Editorial Mono desktop): copies the configs into ~/.config (backing up
 # anything already there), installs the bundled fonts and helper scripts,
 # and points paths at your home directory.
 set -euo pipefail
@@ -7,7 +7,7 @@ set -euo pipefail
 REPO="$(cd "$(dirname "$0")" && pwd)"
 CFG="${XDG_CONFIG_HOME:-$HOME/.config}"
 STAMP="$(date +%Y%m%d-%H%M%S)"
-BACKUP="$CFG/editorial-mono-backup-$STAMP"
+BACKUP="$CFG/liquid-glass-backup-$STAMP"
 
 say()  { printf '\033[1m%s\033[0m\n' "$*"; }
 warn() { printf '\033[33m%s\033[0m\n' "$*"; }
