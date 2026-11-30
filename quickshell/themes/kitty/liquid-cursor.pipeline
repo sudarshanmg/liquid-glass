@@ -1,0 +1,29 @@
+# Liquid cursor for kitty: the trail's tail stays anchored where you started
+# typing for as long as keys keep coming, then springs in to join the cursor
+# once you let go. State (the tail's position and velocity) lives in two
+# texels of the persist texture between frames.
+textures a persist
+
+startgroup
+    # Run only while the cursor moves, plus 700 ms after, which covers the
+    # tail's spring-back. Running on general user activity kept kitty
+    # redrawing every frame (~20% GPU) whenever anything was happening.
+    animation_start cursor-trail-move
+    animation_stop 700
+    var int STAGE = 0
+    shaders liquid-cursor
+    output_texture a
+endgroup
+
+startgroup
+    attach
+    var int STAGE = 1
+    shaders liquid-cursor
+    output_texture persist
+endgroup
+
+startgroup
+    attach
+    var int STAGE = 2
+    shaders liquid-cursor
+endgroup
