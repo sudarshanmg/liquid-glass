@@ -125,9 +125,10 @@ Item {
         // Shadow below only, as on the dock.
         RectangularGlow {
             x: parent.width * 0.06
-            y: parent.height * 0.4
+            // The solid core stops inside the panel; only the blur shows below.
+            y: parent.height * 0.5
             width: parent.width * 0.88
-            height: parent.height * 0.62
+            height: parent.height * 0.5 - 6
             cornerRadius: Math.min(height / 2, 26)
             glowRadius: 14 + 10 * spot.p
             spread: 0

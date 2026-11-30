@@ -98,7 +98,7 @@ PanelWindow {
         x: capsule.x + capsule.width * 0.08
         y: capsule.y + capsule.height * 0.45
         width: capsule.width * 0.84
-        height: capsule.height * 0.6
+        height: capsule.height * 0.5
         cornerRadius: height / 2
         glowRadius: 12
         spread: 0

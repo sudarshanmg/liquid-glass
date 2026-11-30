@@ -131,7 +131,7 @@ Item {
             x: parent.width * 0.08
             y: parent.height * 0.45
             width: parent.width * 0.84
-            height: parent.height * 0.6
+            height: parent.height * 0.5
             cornerRadius: height / 2
             glowRadius: 12
             spread: 0

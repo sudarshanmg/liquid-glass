@@ -126,9 +126,10 @@ PanelWindow {
 
             RectangularGlow {
                 x: parent.width * 0.06
-                y: parent.height * 0.4
+                // The solid core stops inside the slip; only the blur shows below.
+                y: parent.height * 0.5
                 width: parent.width * 0.88
-                height: parent.height * 0.62
+                height: parent.height * 0.5 - 6
                 cornerRadius: 24
                 glowRadius: 16
                 spread: 0

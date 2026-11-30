@@ -33,7 +33,7 @@ Item {
     // Shadow below only, as under the dock capsule.
     RectangularGlow {
         x: parent.width * 0.12
-        y: parent.height * 0.42
+        y: parent.height * 0.38
         width: parent.width * 0.76
         height: parent.height * 0.62
         cornerRadius: width / 2
