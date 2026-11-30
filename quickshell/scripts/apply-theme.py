@@ -9,12 +9,14 @@ target is a small file the program's own config includes:
   hyprlock  ~/.config/hypr/theme-colors.conf          (`source =` it)
   kitty     ~/.config/kitty/theme-colors.conf         (`include` it last)
   starship  ~/.config/starship/theme.toml             (STARSHIP_CONFIG points at it)
+  btop      ~/.config/btop/themes/quickshell.theme     (color_theme = "quickshell")
 
 A target is written only if its directory exists, and never over a file this
 script did not create, so it cannot clobber someone's hand-written config.
 """
 
 import json
+import re
 import os
 import shutil
 import subprocess
@@ -136,6 +138,54 @@ def kitty(pal):
         subprocess.run(["pkill", "-USR1", "-x", "kitty"], capture_output=True)
 
 
+def mix(a, b, t):
+    """Blend two #rrggbb colours: t=0 gives a, t=1 gives b."""
+    a, b = rgb(a), rgb(b)
+    return "#%02x%02x%02x" % tuple(round(a[i] + (b[i] - a[i]) * t) for i in range(3))
+
+
+def btop(pal, roles):
+    """btop in the theme's colours. Graphs run cool to warm like the edge
+    light: dim primary, primary, ink, then warm for hot or heavy values.
+    The background is left to the terminal, so kitty's glass shows through."""
+    t = pal.get("terminal")
+    if not t:
+        return
+    bg, fg = t["background"], t["foreground"]
+    ink, acc = roles["onSurface"], roles["primary"]
+    warm = "#ffb37a" if pal.get("chromeEdges") else roles["error"]
+    dim_acc = mix(bg, acc, 0.45)
+    hair = mix(bg, roles["outline"], 0.75)
+    v = {
+        "main_bg": "", "main_fg": fg, "title": ink, "hi_fg": acc,
+        "selected_bg": t["selectionBackground"], "selected_fg": t["selectionForeground"],
+        "inactive_fg": roles["outline"], "graph_text": roles["onSurfaceVariant"],
+        "meter_bg": roles["outlineVariant"], "proc_misc": acc,
+        "cpu_box": hair, "mem_box": hair, "net_box": hair, "proc_box": hair, "div_line": hair,
+        "temp_start": dim_acc, "temp_mid": ink, "temp_end": warm,
+        "cpu_start": dim_acc, "cpu_mid": acc, "cpu_end": ink,
+        "free_start": mix(bg, roles["outline"], 0.6), "free_mid": "", "free_end": roles["outline"],
+        "cached_start": dim_acc, "cached_mid": "", "cached_end": acc,
+        "available_start": mix(bg, fg, 0.4), "available_mid": "", "available_end": fg,
+        "used_start": acc, "used_mid": ink, "used_end": warm,
+        "download_start": dim_acc, "download_mid": acc, "download_end": ink,
+        "upload_start": mix(bg, warm, 0.45), "upload_mid": warm, "upload_end": ink,
+        "process_start": acc, "process_mid": ink, "process_end": warm,
+    }
+    body = "\n".join(f'theme[{k}]="{c}"' for k, c in v.items()) + "\n"
+    os.makedirs(os.path.join(CONFIG, "btop/themes"), exist_ok=True)
+    write(os.path.join(CONFIG, "btop/themes/quickshell.theme"), "#", body)
+    # Point btop at it (btop re-reads its theme when it starts).
+    conf = os.path.join(CONFIG, "btop/btop.conf")
+    if os.path.isfile(conf):
+        with open(conf, encoding="utf-8") as fh:
+            text = fh.read()
+        new = re.sub(r'^color_theme = .*$', 'color_theme = "quickshell"', text, flags=re.M)
+        if new != text:
+            with open(conf, "w", encoding="utf-8") as fh:
+                fh.write(new)
+
+
 def fonts(pal):
     """Install the theme's bundled fonts for the current user, so apps that
     only see fontconfig fonts (kitty) can use them. Copies only what's
@@ -177,6 +227,7 @@ def main():
     hyprlock(roles)
     kitty(pal)
     starship(pal)
+    btop(pal, roles)
     return 0
 
 

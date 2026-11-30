@@ -42,6 +42,15 @@ chmod +x "$CFG/quickshell/scripts/"*.sh "$CFG/quickshell/scripts/"*.py 2>/dev/nu
 mkdir -p "$CFG/starship"
 cp "$REPO/quickshell/themes/starship/editorial-mono.toml" "$CFG/starship/theme.toml"
 
+# ── btop theme ──────────────────────────────────────────────────────
+mkdir -p "$CFG/btop/themes"
+cp "$REPO/btop/themes/quickshell.theme" "$CFG/btop/themes/"
+if [ -f "$CFG/btop/btop.conf" ]; then
+    sed -i 's/^color_theme = .*/color_theme = "quickshell"/' "$CFG/btop/btop.conf"
+else
+    printf 'color_theme = "quickshell"\ntheme_background = false\ntruecolor = true\n' > "$CFG/btop/btop.conf"
+fi
+
 # ── Fonts and helper scripts ────────────────────────────────────────
 say "Installing fonts and scripts"
 mkdir -p "$HOME/.local/share/fonts/quickshell" "$HOME/.local/bin"

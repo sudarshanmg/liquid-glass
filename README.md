@@ -60,6 +60,12 @@ kitty runs a custom slang shader: hold a key and the block cursor stretches into
 
 <p align="center"><img src="assets/liquid-cursor.gif" alt="The kitty cursor stretching while a key is held" width="700"></p>
 
+### A dial for the knob
+
+Turn the volume knob on your keyboard and a glass dial appears in the middle of the screen, its arc springing like the real thing. Above 100% a second, accent-coloured arc runs over the ring.
+
+<p align="center"><img src="assets/volume-knob.gif" alt="The volume dial springing up and back down" width="240"></p>
+
 ### Notifications, set like headlines
 
 One notification at a time, top centre, in large light type on a glass slip. Anything else waits as chips underneath, so a new arrival never replaces what you're reading. Critical ones take the slip at once and turn the edge warm. Whatever times out waits under *Missed* in the dock panel.
@@ -88,6 +94,7 @@ A bento home with live tiles: theme presets, quick controls, system, notificatio
 | **Shell** | [Quickshell](https://quickshell.org) (QML): dock, launcher, notifications, volume dial, Control Center, lock screen |
 | **Terminal** | kitty, translucent and blurred, liquid-cursor shader, Geist Mono |
 | **Prompt** | Starship, two lines, follows the theme |
+| **System monitor** | btop, recoloured from the active theme: hairline boxes, ice-blue meters, graphs that run cool to warm |
 | **Fonts** | [Geist and Geist Mono](https://vercel.com/font) (bundled) |
 | **Icons** | [Lucide](https://lucide.dev) (bundled) |
 | **Idle and lock** | hypridle → Quickshell lock, with hyprlock as an automatic fallback |
@@ -95,7 +102,7 @@ A bento home with live tiles: theme presets, quick controls, system, notificatio
 
 ### Themes
 
-Presets live in `quickshell/themes/presets/`, and one JSON restyles everything: the shell, Hyprland borders and rounding, kitty's colours and options, hyprlock and the prompt. Switch from Control Center → Appearance.
+Presets live in `quickshell/themes/presets/`, and one JSON restyles everything: the shell, Hyprland borders and rounding, kitty's colours and options, btop, hyprlock and the prompt. Switch from Control Center → Appearance.
 
 - **Editorial Mono**: the one in these pictures
 - **Gruvbox Material**: warm, with the classic bar and pull-down shade
@@ -155,6 +162,7 @@ quickshell/       the shell (shell.qml), Control Center, lock screen, themes
   themes/         presets, kitty shaders, starship prompts
 hypr/             Hyprland (Lua modules), hypridle, hyprlock fallback
 kitty/            kitty.conf
+btop/             btop theme (regenerated whenever you switch presets)
 bin/              screen-recording scripts
 ```
 
