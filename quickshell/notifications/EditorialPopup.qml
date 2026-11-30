@@ -124,16 +124,16 @@ PanelWindow {
             Behavior on drop { SpringAnimation { spring: 3.5; damping: 0.38; epsilon: 0.005 } }
             transform: Translate { y: (popup.atBottom ? 18 : -18) * slipWrap.drop }
 
+            // Diffuse shadow: core well inside the slip, wide soft blur.
             RectangularGlow {
-                x: parent.width * 0.06
-                // The solid core stops inside the slip; only the blur shows below.
+                x: parent.width * 0.14
+                width: parent.width * 0.72
                 y: parent.height * 0.5
-                width: parent.width * 0.88
-                height: parent.height * 0.5 - 6
-                cornerRadius: 24
-                glowRadius: 16
+                height: Math.max(1, parent.height * 0.5 - 22)
+                glowRadius: 30
+                cornerRadius: 30
                 spread: 0
-                color: Qt.rgba(0, 0, 0, Material3.darkMode ? 0.42 : 0.14)
+                color: Qt.rgba(0, 0, 0, Material3.darkMode ? 0.3 : 0.1)
             }
 
             Rectangle {

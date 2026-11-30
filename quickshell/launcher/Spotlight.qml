@@ -122,17 +122,19 @@ Item {
         x: Math.round((spot.width - width) / 2)
         y: spot.fromY + (spot.openY - spot.fromY) * spot.p
 
-        // Shadow below only, as on the dock.
+        // A diffuse shadow under the panel. The core sits well inside the
+        // panel (30 px up from its edge) and the blur is wide, so what shows
+        // below is a fade with no visible boundary.
         RectangularGlow {
-            x: parent.width * 0.06
-            // The solid core stops inside the panel; only the blur shows below.
-            y: parent.height * 0.5
-            width: parent.width * 0.88
-            height: parent.height * 0.5 - 6
-            cornerRadius: Math.min(height / 2, 26)
-            glowRadius: 14 + 10 * spot.p
+            readonly property real blur: 18 + 26 * spot.p
+            x: parent.width * 0.14
+            width: parent.width * 0.72
+            y: parent.height * 0.55
+            height: Math.max(1, parent.height * 0.45 - 30 * spot.p)
+            glowRadius: blur
+            cornerRadius: blur
             spread: 0
-            color: Qt.rgba(0, 0, 0, Material3.darkMode ? 0.45 : 0.18)
+            color: Qt.rgba(0, 0, 0, Material3.darkMode ? 0.32 : 0.12)
         }
 
         ClippingRectangle {
