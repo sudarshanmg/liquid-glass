@@ -164,6 +164,22 @@ PanelWindow {
                 readonly property var buttons: entry
                     ? entry.actions.filter(a => a.text && a.identifier !== "default") : []
 
+                // The rim bends what's around the slip (live, while shown).
+                Refraction {
+                    target: slip
+                    screen: popup.screen
+                    source: "screen"
+                    radius: slip.radius
+                    windowX: popup.placement === "top-center"
+                        ? ((popup.screen ? popup.screen.width : 1920) - popup.implicitWidth) / 2
+                        : (popup.screen ? popup.screen.width : 1920) - popup.implicitWidth
+                    windowY: popup.atBottom
+                        ? (popup.screen ? popup.screen.height : 1080) - 76 - popup.implicitHeight : 0
+                    follow: Qt.point(slipWrap.drop, slipWrap.y)
+                    // Zero when nothing is on the slip, which stops the capture.
+                    strength: popup.current ? (Material3.darkMode ? 1 : 0.6) : 0
+                }
+
                 ShaderEffect {
                     anchors.fill: parent
                     fragmentShader: Qt.resolvedUrl("../dock/droplet.frag.qsb")

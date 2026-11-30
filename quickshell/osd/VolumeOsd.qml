@@ -105,6 +105,10 @@ PanelWindow {
         anchors.centerIn: parent
         visible: root.editorial
         reveal: root.revealProgress
+        // The window has no anchors in editorial, so it sits centred.
+        screen: root.screen
+        windowX: ((root.screen ? root.screen.width : 1920) - root.implicitWidth) / 2
+        windowY: ((root.screen ? root.screen.height : 1080) - root.implicitHeight) / 2
     }
 
     Surface {

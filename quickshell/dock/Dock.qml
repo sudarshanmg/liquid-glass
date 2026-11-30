@@ -140,8 +140,8 @@ PanelWindow {
         // windows; the capsule stays lighter.
         // Light mode is white frosted glass rather than a grey tint.
         color: Material3.darkMode
-            ? Material3.withAlpha(Material3.surfaceContainer, dock.mode === "open" ? 0.78 : 0.5)
-            : Qt.rgba(1, 1, 1, dock.mode === "open" ? 0.84 : 0.6)
+            ? Material3.withAlpha(Material3.surfaceContainer, dock.mode === "open" ? 0.5 : 0.5)
+            : Qt.rgba(1, 1, 1, dock.mode === "open" ? 0.62 : 0.6)
         Behavior on color { ColorAnimation { duration: Material3.durationMedium } }
 
         Behavior on radius { NumberAnimation { duration: Material3.durationMedium; easing.type: Easing.OutCubic } }
@@ -181,16 +181,16 @@ PanelWindow {
             }
         }
 
-        // Real refraction: the wallpaper behind the capsule, bent through the
-        // drop (dock/Refraction.qml). Off on the open panel, where windows can
-        // be behind the glass.
+        // Real refraction (components/Refraction.qml). At rest and peek only
+        // the wallpaper is behind the capsule, so it bends that; the open
+        // panel can sit over windows, so it bends a live capture at its rim.
         Refraction {
             target: capsule
             screen: dock.screen
+            source: dock.mode === "open" ? "screen" : "wallpaper"
             windowY: (dock.screen ? dock.screen.height : 1080) - dock.height
             radius: capsule.radius
-            strength: (dock.mode === "open" ? 0 : 1) * (Material3.darkMode ? 1 : 0.6)
-            Behavior on strength { NumberAnimation { duration: Material3.durationMedium } }
+            strength: Material3.darkMode ? 1 : 0.6
         }
 
         // Droplet lighting (dock/droplet.frag): highlight, dark lens rim,

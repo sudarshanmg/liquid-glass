@@ -13,6 +13,10 @@ Item {
 
     // 0..1 reveal from the window (fade/scale in and out).
     property real reveal: 1
+    // The screen, and where this dial's window sits on it (for refraction).
+    property var screen: null
+    property real windowX: 0
+    property real windowY: 0
 
     readonly property real level: AudioService.volume
     readonly property bool muted: AudioService.muted
@@ -49,6 +53,17 @@ Item {
         color: Material3.darkMode
             ? Material3.withAlpha(Material3.surfaceContainer, 0.62)
             : Qt.rgba(1, 1, 1, 0.7)
+
+        Refraction {
+            target: disc
+            screen: knob.screen
+            source: "screen"
+            radius: disc.radius
+            windowX: knob.windowX
+            windowY: knob.windowY
+            follow: knob.scale
+            strength: knob.reveal * (Material3.darkMode ? 1 : 0.6)
+        }
 
         ShaderEffect {
             anchors.fill: parent

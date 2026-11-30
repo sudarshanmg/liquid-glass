@@ -146,6 +146,17 @@ Item {
                 ? Material3.withAlpha(Material3.surfaceContainer, 0.5 + 0.3 * Math.min(1, spot.p))
                 : Qt.rgba(1, 1, 1, 0.6 + 0.26 * Math.min(1, spot.p))
 
+            // The rim bends what's around the panel (a live capture, only
+            // while the launcher is on screen).
+            Refraction {
+                target: shape
+                screen: spot.launcher.screen
+                source: "screen"
+                radius: shape.radius
+                follow: Qt.point(body.x, body.y)
+                strength: Math.min(1, spot.p) * (Material3.darkMode ? 1 : 0.6)
+            }
+
             ShaderEffect {
                 anchors.fill: parent
                 fragmentShader: Qt.resolvedUrl("../dock/droplet.frag.qsb")

@@ -19,8 +19,17 @@ Item {
     readonly property color dim: "#9a9a94"
 
     Backdrop {
+        id: backdrop
         anchors.fill: parent
         screenName: surf.screenName
+    }
+    // The backdrop as a texture, for the password capsule's refraction.
+    ShaderEffectSource {
+        id: backdropTex
+        visible: false
+        sourceItem: backdrop
+        live: true
+        hideSource: false
     }
 
     // ── Keyboard ─────────────────────────────────────────────────────
@@ -143,6 +152,15 @@ Item {
             anchors.fill: parent
             radius: height / 2
             color: Qt.rgba(0.11, 0.11, 0.13, 0.55)
+            // Bends the blurred wallpaper behind it, like the dock.
+            Refraction {
+                target: glass
+                screen: ({ name: surf.screenName, width: surf.width, height: surf.height })
+                source: backdropTex
+                radius: glass.radius
+                follow: cap.shake
+            }
+
             ShaderEffect {
                 anchors.fill: parent
                 fragmentShader: Qt.resolvedUrl("../dock/droplet.frag.qsb")
