@@ -181,6 +181,18 @@ PanelWindow {
             }
         }
 
+        // Real refraction: the wallpaper behind the capsule, bent through the
+        // drop (dock/Refraction.qml). Off on the open panel, where windows can
+        // be behind the glass.
+        Refraction {
+            target: capsule
+            screen: dock.screen
+            windowY: (dock.screen ? dock.screen.height : 1080) - dock.height
+            radius: capsule.radius
+            strength: (dock.mode === "open" ? 0 : 1) * (Material3.darkMode ? 1 : 0.6)
+            Behavior on strength { NumberAnimation { duration: Material3.durationMedium } }
+        }
+
         // Droplet lighting (dock/droplet.frag): highlight, dark lens rim,
         // bottom caustic. Lighter touch on the big open panel and in light
         // mode, where it would otherwise grey the white glass.
